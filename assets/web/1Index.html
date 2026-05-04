@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIK-CORE-OS | Sudhanshu Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --accent: #00d2ff; --neon-red: #ff0000; --neon-green: #00ff88; --google-white: #ffffff; }
+         body { background: radial-gradient(circle, #fffdd0  0%, #fffdd0 30%,#000000 80%);
+            box-shadow: inset 0 0 50px rgba(255,253,208,0.3), 0 0 30px rgba(0,0,0,0.5);
+            color: var(--accent); font-family: 'orbitron', sans-serif;
+            height: 100vh; margin: 0; overflow: hidden; display: flex;
+            justify-content: center; align-items: center; }
+
+        /* Multi-color Jarvis Ring */
+        .moving-jarvis { position: absolute; 
+            width: 620px;
+             height: 620px; 
+             border-radius: 90%; 
+             border-top: 10px solid var(--accent); 
+             border-bottom: 12px solid var(--neon-red);
+              border-left: 10px solid var(--neon-green); 
+              border-right: 8px solid yellow; 
+              animation: rotateJarvis 8s linear infinite; 
+              display: flex; justify-content: center; 
+              align-items: center; }
+        @keyframes rotateJarvis { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .dashboard-content { position: relative; z-index: 10; text-align: center; width: 500px;
+             display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        
+        #clock { font-size: 2.2rem; color: #fff; margin-top: 20px;
+            margin-bottom: 5px; text-shadow: 0 0 10px var(--accent); 
+            animation: clockShine 2s infinite alternate; transition: all 0.8s ease-in-out; }
+        
+        /* Fixed: Added Clock Up Class */
+        .clock-up { transform: translateY(-5px); }
+
+        @keyframes clockShine { from { text-shadow: 0 0 10px var(--accent); }
+         to { text-shadow: 0 0 20px #fff, 0 0 30px var(--accent); } }
+        
+        /* Welcome Message / Dynamic Name Style */
+        .dynamic-name {
+            font-size: 2.6rem;
+            letter-spacing: 5px;
+            font-weight: bold;
+            margin-top: 30px; 
+            text-transform: uppercase;
+            background: linear-gradient(to right, #4285F4, #EA4335, #FBBC05, #34A853, #4285F4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 3s linear infinite;
+            transition: 0.5s;
+        }
+        
+        .user-name-wrapper { font-size: 3rem; letter-spacing: 5px; font-weight: bold; margin-bottom: 10px; }
+        
+        .search-container { width: 100%; max-width: 480px; margin-bottom: 30px; margin-top: 20px; }
+        .google-search-bar { background: var(--google-white); border-radius: 30px; display: flex;
+             align-items: center; padding: 10px 20px; box-shadow: 0 2px 15px rgba(0,210,255,0.4); }
+        .google-search-bar i.search-icon { color: #70757a; font-size: 1.2rem; }
+        .google-search-bar input { flex: 1; border: none; outline: none; padding: 8px 15px; font-size: 1.1rem;
+             color: #333; font-family: sans-serif; }
+        .mic-icon { color: #4285f4; font-size: 1.3rem; cursor: pointer; margin: 0 10px; transition: 0.3s; }
+        .mic-icon.active { color: var(--neon-red); }
+        .lens-icon { color: #ea4335; font-size: 1.3rem; cursor: pointer; }
+
+        .panel { position: fixed; top: 12%; width: 460px; height: 75%; background: rgba(0,0,0,0.95);
+             border: 2px solid var(--accent); display: none; flex-direction: column; z-index: 30000;
+              border-radius: 15px; overflow: hidden; }
+        #leftWindow { left: 25px; border-color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green); }
+        #rightWindow { right: 25px; border-color: var(--accent); }
+        iframe { width: 100%; height: 100%; border: none; background: #fff; }
+
+        #vikbotTrigger { position: fixed; bottom: 40px; right: 40px; cursor: pointer; z-index: 100;
+             transition: 0.3s; }
+        .robot-circle { width: 160px; height: 160px; border-radius: 50%;
+             border: 4px solid var(--accent); display: flex; justify-content: center; 
+             align-items: center; box-shadow: 0 0 35px var(--accent);
+              background: #000; overflow: hidden; animation: floatBot 3s ease-in-out infinite; }
+        @keyframes floatBot { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .btn-container { display: flex; gap: 20px; justify-content: center; margin-top: 10px; }
+       .action-btn { padding: 10px 18px; border: 1.5px solid var(--accent); background:#000;
+             color: #fff; cursor: pointer; border-radius: 8px; font-weight: 
+             bold; transition: 0.3s; font-size: 0.8rem;
+             font-family: 'orbitron', sans-serif;
+            box-shadow: 0 0 10px rgba(0,242,255,0.3);}
+        .action-btn:hover { background: var(--accent); color: #000; 
+             box-shadow: 0 0 20px var(--accent); }
+
+        .bottom-control-row { display: flex; gap: 25px; justify-content: center;
+             margin-top: 25px; align-items: center; }
+        .youtube-btn { width: 55px; height: 55px; border-radius: 50%; 
+            border: 2px solid var(--accent); background: #111; display: flex;
+             justify-content: center; align-items: center; cursor: pointer; transition: 0.3s; }
+        .youtube-btn i { color: #ff0000; font-size: 1.8rem; }
+        .round-icon { width: 55px; height: 55px; border-radius: 50%;
+             border: 2px solid var(--accent); background: #111; 
+             display: flex; justify-content: center; align-items: center; cursor: pointer;
+              transition: 0.3s; color: #fff; font-size: 1.5rem; }
+
+        @keyframes gradientMove { to { background-position: 200% center; } }
+        .heart { position: absolute; bottom: -30px; color: #ff0000; font-size:
+             25px; animation: moveUpwards 3.5s linear forwards; text-shadow: 0 0 10px rgba(255,0,0,0.5); }
+        @keyframes moveUpwards { 
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-500px) rotate(360deg); opacity: 0; }
+        }
+        .flash-light-effect { position: absolute; top:0;
+             left:0; width:100%; height:100%;
+              background: #fff; z-index: 100; pointer-events: none; opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="moving-jarvis"></div>
+    <div class="dashboard-content">
+        <div id="clock">00:00:00 PM</div>
+        <div class="user-name-wrapper">
+            <span style="color: #4285F4;">S</span><span style="color: #EA4335;">u</span><span
+             style="color: #FBBC05;">d</span><span style="color: #4285F4;">h</span><span
+              style="color: #34A853;">a</span><span style="color: #EA4335;">n</span><span 
+              style="color: #4285F4;">s</span><span style="color: #FBBC05;">h</span><span 
+              style="color: #34A853;">u</span>
+        </div>
+
+        <div id="dynamicName" class="dynamic-name">WELCOME</div>
+
+        <div class="search-container">
+            <div class="google-search-bar">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search Google or type URL"
+                 onkeypress="if(event.key==='Enter') handleUniversalSearch(this.value)">
+                <i class="fas fa-microphone mic-icon" id="micBtn" onclick="toggleMic()"></i>
+                <i class="fas fa-camera lens-icon"></i>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="action-btn" onclick="location.href='signup.html'">SIGNUP PAGE</button>
+            <button class="action-btn" onclick="location.href='advanced.html'">ADVANCED CORE</button>
+        </div>
+        
+        <div class="bottom-control-row">
+            <div class="youtube-btn" onclick="openYouTubeChrome()">
+                <i class="fab fa-youtube"></i>
+            </div>
+            <div class="round-icon" onclick="openIncognitoChrome()">
+                <i class="fas fa-user-secret"></i>
+            </div>
+        </div>
+    </div>
+
+    <div id="vikbotTrigger" onclick="toggleRightVikbot()">
+        <div class="robot-circle">
+            <img src="vikbot-render-removebg-preview.png"
+             alt="robot" style="width: 85%; height: 85%; object-fit: contain;" 
+             onerror="this.src='https://cdn-icons-png.flaticon.com/512/4712/4712035.png'">
+        </div>
+    </div>
+
+    <div id="leftWindow" class="panel">
+        <div style="padding:10px; display:flex; justify-content:space-between;
+         background:rgba(0,255,136,0.1);">
+            <span id="leftTitle" style="color:#fff; font-size:0.75rem;
+             font-weight:bold;">CORE SYSTEM RESULTS</span>
+            <i class="fas fa-times" onclick="closeWin('leftWindow')"
+             style="color:red; cursor:pointer;"></i>
+        </div>
+        <iframe id="leftFrame" src="" allow="autoplay"></iframe>
+    </div>
+
+    <div id="rightWindow" class="panel">
+        <div style="padding:10px; display:flex; 
+        justify-content:space-between; background:rgba(0,210,255,0.1); 
+        border-bottom:1px solid var(--accent);">
+            <span style="color:#fff; font-size:0.8rem; font-weight:bold;">VIKBOT CORE CONNECT</span>
+            <i class="fas fa-times"
+             onclick="closeWin('rightWindow')" style="color:red; cursor:pointer;"></i>
+        </div>
+        
+        <div style="flex:1; background:#000; padding:15px; display:flex; 
+        flex-direction:column; align-items:center; overflow-y:auto; position:relative;">
+            
+            <div style="display:flex; gap:25px; margin-bottom:20px;">
+                <div onclick="window.open('https://www.instagram.com/vikram_vedha_823/', '_blank')"
+                 style="text-align:center; cursor:pointer;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" width="55" 
+                    style="filter: drop-shadow(0 0 5px #e1306c);">
+                    <div style="color:#fff; font-size:0.65rem; margin-top:8px;
+                     font-weight:bold;">instagram 24*7</div>
+                </div>
+                
+                <div onclick="sendPrivateEmail()" style="text-align:center; cursor:pointer;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" width="55" 
+                    style="filter: drop-shadow(0 0 5px #ea4335);">
+                    <div style="color:#fff; font-size:0.65rem;
+                     margin-top:8px; font-weight:bold;">Email 3*9 hr</div>
+                </div>
+            </div>
+
+            <div style="background:#fff; padding:12px; border-radius:15px; margin-bottom:20px;
+             box-shadow: 0 0 20px rgba(255,255,255,0.2);">
+                <img src="insta.jpeg" width="130" style="border-radius: 10px;
+                 display:block; margin:0 auto;">
+                <p style="color:#000; font-size:0.65rem; font-weight:900; 
+                margin-top:8px; text-align:center; font-family:sans-serif;">SCAN TO FOLLOW</p>
+            </div>
+
+            <button id="magicBtn" onclick="startHeartRain()" 
+                style="background:transparent; border:2.2px solid var(--accent); color:#fff; 
+                padding:12px 25px; border-radius:35px; cursor:pointer; font-family:'Orbitron';
+                 font-size:0.85rem;
+                 font-weight:bold; box-shadow:0 0 15px var(--accent); transition: 0.3s;">
+                WELCOME MY APP ❤️
+            </button>
+
+            <div id="heartContainer" style="position:absolute; top:0; left:0; width:100%;
+             height:100%; pointer-events:none; overflow:hidden;"></div>
+        </div>
+    </div>
+
+<script>
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            const ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12; const timeStr = hours.toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0') + ":" + now.getSeconds().toString().padStart(2, '0') + " " + ampm; document.getElementById('clock').innerText = timeStr;}
+             setInterval(updateClock, 1000);
+        updateClock();
+
+        // Fixed: Added Dynamic Name & Time Shift Logic
+        window.onload = function() {
+            const savedName = localStorage.getItem('userCoreName');
+            const dynamicDisplay = document.getElementById('dynamicName');
+            const clock = document.getElementById('clock');
+
+            if (savedName && savedName.trim() !== "") {
+                clock.classList.add('clock-up');
+                dynamicDisplay.innerText = savedName;
+            } else {
+                dynamicDisplay.innerText = "WELCOME";
+            }
+        };
+
+        const recognition = new (window.webkitSpeechRecognition || window.SpeechRecognition)();
+        let isListening = false;
+
+        function toggleMic() {
+            const micBtn = document.getElementById('micBtn');
+            if (!isListening) {
+                recognition.start();
+                micBtn.classList.add('fa-times', 'active');
+                micBtn.classList.remove('fa-microphone');
+                isListening = true;
+            } else {
+                recognition.stop();
+                resetMic();
+            }
+        }
+
+        function resetMic() {
+            const micBtn = document.getElementById('micBtn');
+            micBtn.classList.remove('fa-times', 'active');
+            micBtn.classList.add('fa-microphone');
+            isListening = false;
+        }
+
+        recognition.onresult = (e) => {
+            const res = e.results[0][0].transcript;
+            document.getElementById('searchInput').value = res;
+            handleUniversalSearch(res);
+            resetMic();
+        };
+
+        function handleUniversalSearch(query) {
+            if(!query) return;
+            const leftWin = document.getElementById('leftWindow');
+            const leftFrame = document.getElementById('leftFrame');
+            let url = `https://www.google.com/search?q=${encodeURIComponent(query)}&igu=1`;
+            leftWin.style.display = 'flex';
+            leftFrame.src = url;
+        }
+
+        function openYouTubeChrome() {
+            window.open("https://www.youtube.com", "_blank");
+        }
+
+        function openIncognitoChrome() {
+            window.open("https://www.google.com", "_blank");
+        }
+
+        function toggleRightVikbot() {  
+            const r = document.getElementById('rightWindow');
+            r.style.display = (r.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function closeWin(id) { 
+            document.getElementById(id).style.display = 'none'; 
+            if(id === 'leftWindow') document.getElementById('leftFrame').src = "";
+        }
+
+        function startHeartRain() {
+            const container = document.getElementById('heartContainer');
+            const flash = document.createElement('div');
+            flash.className = 'flash-light-effect';
+            container.appendChild(flash);
+            flash.animate([{opacity: 0.7}, {opacity: 0}], {duration: 400});
+
+            for(let i=0; i<35; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.fontSize = (Math.random() * 25 + 15) + 'px';
+                    container.appendChild(heart);
+                    setTimeout(() => heart.remove(), 3500);
+                }, i * 80);
+            }
+        }
+        function sendPrivateEmail() {
+            const myID = "sudhanshukrsdc1@gmail.com"; 
+            const sub = "Message from Vikbot Dashboard";
+            const gmailurl = `https://mail.google.com/mail/?view=cm&fs=1&to=${myID}&su=${encodeURIComponent(sub)}`;
+            window.open(gmailurl, '_blank');
+        }
+    </script>
+</body>
+</html>

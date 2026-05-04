@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIK-CORE-OS | Elite Edition</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #00d2ff;
+            --gold: #c5a021;
+            --glass: rgba(255, 255, 255, 0.03);
+            --vcore-start: rgba(0, 210, 255, 0.2); 
+            --vcore-end: rgba(197, 160, 33, 0.2);   
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)),
+                url('https://images.unsplash.com/photo-1502759683299-cdcc6974244f?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Falling Color Effect --- */
+        .hero-section {
+            height: 35vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        .vcore-effect {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .effect-block {
+            width: 60px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--vcore-start), transparent);
+            margin: 0 5px;
+            transform: translateY(-100%);
+            animation: fallColor 4s infinite ease-in-out;
+            opacity: 0.6;
+        }
+        @keyframes fallColor {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+
+        .effect-block:nth-child(1) { animation-delay: 0.1s; background: linear-gradient(180deg, var(--accent), transparent); }
+        .effect-block:nth-child(2) { animation-delay: 0.5s; background: linear-gradient(180deg, #9b59b6, transparent); }
+        .effect-block:nth-child(3) { animation-delay: 0.2s; background: linear-gradient(180deg, var(--gold), transparent); }
+        .effect-block:nth-child(4) { animation-delay: 0.8s; background: linear-gradient(180deg, #e74c3c, transparent); }
+        .effect-block:nth-child(5) { animation-delay: 0.3s; background: linear-gradient(180deg, #2ecc71, transparent); }
+        .effect-block:nth-child(6) { animation-delay: 0.6s; background: linear-gradient(180deg, #3498db, transparent); }
+
+        .vik-title {
+            font-size: 7rem;
+            font-weight: 900;
+            letter-spacing: 12px;
+            background: linear-gradient(to right, #fff, var(--gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            filter: drop-shadow(0 0 10px rgba(197, 160, 33, 0.3));
+            z-index: 10;
+        }
+
+        .main-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .panel {
+            background: var(--glass);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            transition: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .panel:hover {
+            border-color: var(--gold);
+            transform: translateY(-15px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        h2 { 
+            color: var(--gold); 
+            font-size: 0.9rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            border-left: 3px solid var(--gold);
+            padding-left: 15px;
+        }
+
+        .ceo-card {
+            background: linear-gradient(135deg, rgba(197, 160, 33, 0.1), transparent);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .ceo-name { font-size: 1.5rem; font-weight: bold; color: #fff; }
+
+        .project-link {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 1px solid transparent;
+            transition: 0.3s;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-link:hover { border-color: var(--accent); background: rgba(0, 210, 255, 0.05); }
+
+        textarea { width: 100%; height: 120px; background: rgba(0,0,0,0.5); border: 1px solid #333; color: white; padding: 15px; border-radius: 12px; resize: none; margin-top: 15px; }
+
+        .btn-submit { width: 100%; padding: 15px; margin-top: 15px; background: var(--gold); border: none; font-weight: bold; border-radius: 10px; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { filter: brightness(1.2); letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="hero-section">
+        <div class="vcore-effect">
+            <div class="effect-block"></div>
+            <div class="effect-block"></div>
+            <div class="effect-block"></div>
+            <div class="effect-block"></div>
+            <div class="effect-block"></div>
+            <div class="effect-block"></div>
+        </div>
+        <h1 class="vik-title">VIK-CORE-OS</h1>
+    </div>
+
+    <div class="main-dashboard">
+        <div class="panel">
+            <h2><i class="fas fa-crown"></i> Leadership & Credentials</h2>
+            <div class="ceo-card">
+                <div class="ceo-name">CEO SUDHANSHU</div>
+                <p style="font-size: 12px; color: var(--gold);">Founder of Vik-Core Systems</p>
+            </div>
+            
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+                <ul style="list-style: none; font-size: 0.9rem; color: #bbb; line-height: 2;">
+                    <li><i class="fas fa-university" style="color: var(--gold); margin-right: 10px;"></i> BSc 1 Year</li>
+                    <li><i class="fas fa-brain" style="color: var(--gold); margin-right: 10px;"></i> Specific Interest in AI Development</li>
+                    <li><i class="fas fa-robot" style="color: var(--gold); margin-right: 10px;"></i> Specialized in Advanced Automation</li>
+                    <li><i class="fas fa-code" style="color: var(--gold); margin-right: 10px;"></i> Mastery in UI/UX and Full-Stack</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2><i class="fas fa-layer-group"></i> Active Projects</h2>
+            
+            <a href="https://sudhanshu-ceo.netlify.app/"_blank" class="project-link">
+                <strong>CEO Sudhanshu Portal</strong>
+                <p style="font-size: 12px; color: #777;">Flagship personal architecture on Netlify.</p>
+            </a>
+
+            <div class="project-link">
+                <strong>Jarvis Vik Operation System</strong>
+                <p style="font-size: 12px; color: #777;">Advanced voice command hub.</p>
+            </div>
+        </div>
+        <div class="panel">
+            <h2><i class="fas fa-heart"></i> Experience Rating</h2>
+            <div style="font-size: 1.5rem; color: #444; display: flex; gap: 10px;">
+                <i class="fas fa-star" style="color: var(--gold);"></i>
+                <i class="fas fa-star" style="color: var(--gold);"></i>
+                <i class="fas fa-star" style="color: var(--gold);"></i>
+                <i class="fas fa-star" style="color: var(--gold);"></i>
+                <i class="fas fa-star"></i>
+            </div>
+            
+            <form action="https://formspree.io/f/your_id" method="POST">
+                <textarea name="bug_report" placeholder="Bug reports or feature requests..." required></textarea>
+                <button type="submit" class="btn-submit">DEPLOY FEEDBACK</button>
+            </form>
+        </div>
+    </div>
+
+ <script>
+        document.addEventListener('mousemove', (e) => {
+            const title = document.querySelector('.vik-title');
+            const x = (window.innerWidth / 2 - e.pageX) / 20;
+            const y = (window.innerHeight / 2 - e.pageY) / 20;
+            title.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+    </script>
+    <div style="position: fixed; bottom: 30px; width: 100%;
+    display: flex; justify-content: center; gap: 20px; z-index: 1000;">
+    <a href="Advanced.html" style="padding: 12px 25px; 
+    background: rgba(255,255,255,0.1); color: white; 
+    text-decoration: none; border: 1px solid #00d2ff; 
+    border-radius: 8px; font-weight: bold; backdrop-filter: blur(10px);">
+    ADVANCED
+</a>
+<a href="SIGNUP.html" style="padding: 12px 25px; background: rgba(255,0,0,0.2);
+color: #ff4d4d; text-decoration: none; border:1px solid #ff4d4d;
+border-radius: 8px; font-weight: bold; backdrop-filter: blur(10px);">
+EXIT SYSTEM  
+</a>
+</div>
+</body>
+</html>

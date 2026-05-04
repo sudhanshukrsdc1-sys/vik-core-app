@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIK-CORE | Secure Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --accent: #00d2ff;
+            --neon-blue: #0088ff;
+        }
+
+        body {
+            background: #000;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .auth-container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 15px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 30px var(--accent);
+            text-align: center;
+            width: 350px;
+            backdrop-filter: blur(10px);
+        }
+
+        h2 { color: var(--accent); margin-bottom: 30px; letter-spacing: 2px; }
+
+        .input-group { margin-bottom: 20px; position: relative; }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--accent);
+            border-radius: 5px;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            outline: none;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .btn-auth {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent);
+            border: none;
+            border-radius: 5px;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-auth:hover {
+            box-shadow: 0 0 20px var(--accent);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <h2>VIK REGISTER</h2>
+        <form id="signupForm">
+            <div class="input-group">
+                <input type="text" id="userName" placeholder="ENTER YOUR NAME" required>
+            </div>
+            <button type="submit" class="btn-auth">INITIALIZE CORE</button>
+        </form>
+    </div>
+<script>
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('userName').value;
+            localStorage.setItem("userCoreName", name);
+            
+            alert("SYSTEM INITIALIZED: Welcome " + name);
+            window.location.href = "1Index.html"; 
+        });
+    </script>
+</body>
+</html>
